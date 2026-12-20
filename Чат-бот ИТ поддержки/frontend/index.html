@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ИТ-поддержка</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="top">
+      <div class="identity">
+        <span class="mark" aria-hidden="true">ИТ</span>
+        <div>
+          <p class="brand">ИТ-поддержка</p>
+          <p class="eyebrow">центр поддержки</p>
+        </div>
+      </div>
+      <button class="subtle" id="logout" type="button" hidden>выйти</button>
+    </header>
+
+    <section id="auth" class="panel auth" aria-labelledby="auth-title">
+      <h1 id="auth-title">вход в поддержку</h1>
+      <p class="intro">войдите, чтобы написать боту и сохранить переписку</p>
+      <form id="credentials" class="credentials">
+        <label>имя пользователя<input id="username" name="username" minlength="3" maxlength="32" autocomplete="username" required></label>
+        <label>пароль<input id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required></label>
+        <button class="primary" id="auth-submit" type="submit">войти</button>
+      </form>
+      <button class="link" id="auth-toggle" type="button">создать аккаунт</button>
+      <p class="error" id="auth-error" role="alert" hidden></p>
+    </section>
+
+    <section id="chat" class="panel chat" aria-labelledby="chat-title" hidden>
+      <header class="chat-header">
+        <div>
+          <h1 id="chat-title">чат с поддержкой</h1>
+          <p class="bot-status">бот поддержки</p>
+        </div>
+        <button type="button" class="subtle" id="clear">очистить чат</button>
+      </header>
+      <div class="timeline" id="timeline" tabindex="0" role="region" aria-label="Область переписки">
+        <div id="messages" role="log" aria-label="История сообщений"></div>
+        <p class="typing" id="typing" role="status" hidden><span aria-hidden="true">•••</span> Бот печатает…</p>
+      </div>
+      <div class="composer">
+        <div id="suggestions" class="suggestions" aria-label="Примеры вопросов">
+          <button type="button" class="chip">не работает Wi-Fi</button>
+          <button type="button" class="chip">как сбросить пароль?</button>
+          <button type="button" class="chip">как настроить VS Code?</button>
+          <button type="button" class="chip">принтер не печатает</button>
+        </div>
+        <p class="error" id="chat-error" role="alert" hidden></p>
+        <form class="message-form" id="message-form">
+          <label class="sr-only" for="message">сообщение</label>
+          <input id="message" maxlength="1000" placeholder="Напишите сообщение…" autocomplete="off" required>
+          <button class="primary" id="send" type="submit">отправить</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
